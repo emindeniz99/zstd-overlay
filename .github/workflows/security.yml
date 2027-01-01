@@ -15,7 +15,7 @@ jobs:
     name: gitleaks over the history and the tree
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 0
@@ -31,7 +31,7 @@ jobs:
     name: shellcheck and bandit
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: shellcheck the harness, the builder and both scripts it emits
@@ -40,7 +40,7 @@ jobs:
           ./build-setup-script.sh HEAD > /tmp/fetch.sh
           shellcheck -S warning build-setup-script.sh tests/run.sh /tmp/embedded.sh /tmp/fetch.sh
       - name: install uv
-        run: python3 -m pip install --user uv==0.13.5 && echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+        run: python3 -m pip install --user uv==0.14.0 && echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - name: bandit
         # B101 assert, B404/B603/B607 subprocess with fixed argument lists: how the tool works.
-        run: uv tool run bandit==1.9.3 -q -s B101,B404,B603,B607 zstd-overlay
+        run: uv tool run bandit==1.9.4 -q -s B101,B404,B603,B607 zstd-overlay

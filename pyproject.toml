@@ -26,6 +26,10 @@ include = ["zstd-overlay", "tests/*.py"]
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF", "PT"]
 
+[tool.ty.environment]
+# The tool runs on Linux only; check it as such on a Mac too.
+python-platform = "linux"
+
 [tool.ty.src]
 include = ["zstd-overlay", "tests"]
 
